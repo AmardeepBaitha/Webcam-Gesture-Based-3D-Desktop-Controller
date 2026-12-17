@@ -1,55 +1,26 @@
-# Webcam-Gesture-Based-3D/Desktop-Controller
+Webcam-Gesture-Based-3D-Desktop-Controller — Implementation Plan
 
-A real-time Computer Vision project that turns an ordinary laptop webcam into a futuristic gesture-based controller. Using natural hand movements, users can interact with their computer or virtual 3D environments without requiring a mouse, keyboard, or additional hardware.
+Contributor: @AmardeepBaitha
 
-Powered by **Python, OpenCV, and Google MediaPipe**, the system tracks 21 hand landmarks in real time and recognizes gestures such as Pinch, Open Palm, Peace Sign, and Pointing. These gestures are translated into actions like grabbing, moving, rotating, and scaling objects in a virtual 3D environment.
+##Overview:
 
-## Tech Stack
+This project builds a real-time computer vision system using Python, OpenCV, and Google MediaPipe to detect 21 hand landmarks from a standard laptop webcam and translate natural hand gestures into interactive 3D object or desktop controls.
 
-- **Programming Language:** Python
-- **Computer Vision:** OpenCV
-- **Hand Tracking:** Google MediaPipe
-- **Gesture Recognition:** Landmark geometry, distance and angle-based calculations
-- **3D Integration:** Three.js / Unity / PyGame
-- **Communication (Optional):** Python WebSockets
-- **Desktop Controls (Optional):** PyAutoGUI
+##Proposed Architecture & Tech Stack:
 
-## Prerequisites & What You'll Learn
+Language: Python 3
+Video Capture & Rendering: OpenCV (cv2)
+Hand Landmark Detection: Google MediaPipe HandLandmarker (VIDEO mode)
+Gesture Classification: Geometric distance and finger-extension rules over normalized 21-point hand coordinates
+Target Integration: Three.js via Python WebSockets (or PyAutoGUI for desktop control)
 
-- **Prerequisites:** Basic Python knowledge (variables, loops, functions). No prior Computer Vision experience required.
-- **What You'll Learn:** Real-time webcam processing, hand landmark detection, gesture classification, coordinate mapping, gesture smoothing, and connecting Computer Vision systems to interactive 3D environments.
 
-## 4-Week Roadmap (Learn + Build)
+##4-Week Implementation Roadmap
 
-- **Week 1 — Webcam & Hand Tracking Setup:** Set up Python, OpenCV, and MediaPipe. Access the laptop webcam and display all 21 hand landmarks with a live skeleton overlay.
-  - *Milestone:* Smooth real-time hand tracking at approximately 30 FPS on a normal CPU.
+Week 1 — Webcam & Hand Tracking Setup: Capture live webcam frames, detect all 21 hand landmarks at ~30 FPS on CPU, render a real-time skeleton overlay, and monitor FPS.
 
-- **Week 2 — Gesture Recognition (Core MVP):** Implement geometric rules to recognize 3–4 gestures: Pinch, Open Palm, Peace Sign, and Pointing. Add smoothing and debouncing to avoid accidental or flickering detections.
-  - *Milestone:* Live on-screen gesture recognition with stable detection.
+Week 2 — Gesture Recognition (Core MVP): Implement rule-based detection for Pinch, Open Palm, Peace Sign, and Pointing gestures with frame-history smoothing and debouncing.
 
-- **Week 3 — 3D / Computer Control Integration:** Connect recognized gestures to an interactive environment. Use Three.js with WebSockets or Unity to grab, move, rotate, and scale virtual objects. Alternatively, use PyAutoGUI for desktop controls.
-  - *Milestone:* Successfully interact with a virtual 3D object or computer application using webcam gestures.
+Week 3 — 3D / Desktop Control Integration: Connect recognized gestures to a virtual 3D scene (grab, move, rotate, scale) or desktop actions.
 
-- **Week 4 — Polish & Demo:** Improve tracking stability, add a clean HUD displaying the active gesture and tracking status, tune sensitivity, and test under different lighting conditions.
-  - *Milestone:* A polished gesture controller ready for demonstration.
-
-## How to Get Started & Contribute
-
-1. **Fork** this repository to your own GitHub account.
-2. Open an **initial Pull Request (PR) against `main`** containing just a `README.md` with your brief implementation plan and proposed approach. It doesn't need to be final yet.
-3. Once your initial PR is submitted, a separate branch named after your GitHub username will be created in this repository, and your PR will be redirected to that branch.
-4. For all subsequent work, submit PRs targeting **your own branch** (not `main`) with small, clear commits.
-
-## Learning & Implementation Resources
-
-- **MediaPipe Hand Landmarker:** [Google MediaPipe Hands Guide](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker)
-- **OpenCV:** [freeCodeCamp OpenCV Python Tutorial](https://www.youtube.com/watch?v=oXlwWbU8l2o)
-- **Three.js:** [Three.js Fundamentals](https://threejs.org/manual/#en/fundamentals)
-- **Python WebSockets:** [WebSockets Documentation](https://websockets.readthedocs.io/)
-- **PyAutoGUI:** [PyAutoGUI Documentation](https://pyautogui.readthedocs.io/en/latest/)
-
-## Deliverables
-
-- Working webcam-based gesture controller with 3–4 stable gestures using Python, OpenCV, and MediaPipe.
-- Interactive 3D scene (Three.js/Unity) or desktop controller supporting gesture-based interaction.
-- Clean GitHub repository with `README.md`, short project notes (tools used, challenges faced, and what you learned), and a 2-minute demo video showing the hand movements and corresponding screen interactions.
+Week 4 — Polish & Demo: Refine tracking stability across lighting conditions, add a clean status HUD, document learnings, and record a 2-minute demo video.
